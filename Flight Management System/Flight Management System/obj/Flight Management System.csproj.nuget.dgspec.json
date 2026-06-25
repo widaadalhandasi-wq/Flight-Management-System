@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight Management System\\Flight Management System\\Flight Management System.csproj": {}
+    "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight-Management-System\\Flight Management System\\Flight Management System\\Flight Management System.csproj": {}
   },
   "projects": {
-    "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight Management System\\Flight Management System\\Flight Management System.csproj": {
+    "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight-Management-System\\Flight Management System\\Flight Management System\\Flight Management System.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight Management System\\Flight Management System\\Flight Management System.csproj",
+        "projectUniqueName": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight-Management-System\\Flight Management System\\Flight Management System\\Flight Management System.csproj",
         "projectName": "Flight Management System",
-        "projectPath": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight Management System\\Flight Management System\\Flight Management System.csproj",
+        "projectPath": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight-Management-System\\Flight Management System\\Flight Management System\\Flight Management System.csproj",
         "packagesPath": "C:\\Users\\widaa\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight Management System\\Flight Management System\\obj\\",
+        "outputPath": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight-Management-System\\Flight Management System\\Flight Management System\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -1,5 +1,6 @@
 ﻿using Flight_Management_System.MODELS;
 using Microsoft.Win32;
+using System.Security.Cryptography.X509Certificates;
 using System.Threading.Channels;
 
 namespace Flight_Management_System
@@ -122,10 +123,10 @@ namespace Flight_Management_System
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         //4  - View All Flights
-        public static void ViewAllFlights() 
+        public static void ViewAllFlights()
         {
             Console.WriteLine("\n=== View All Flights ===");
-            if( context.Flights.Count == 0)
+            if (context.Flights.Count == 0)
             {
                 Console.WriteLine("NO FLIGHTS FOUND");
                 return;
@@ -135,14 +136,14 @@ namespace Flight_Management_System
             {
                 Console.WriteLine("--------------------------------------------------");
                 Console.WriteLine($"FLIGHT CODE:      {F.flightCode}");
-                Console.WriteLine($"ROUTE:            {F.Origin} ---> {F.Destination}");
-                Console.WriteLine($"DEPARTURE DATE:   {F.DepartureDate} AT {F.DepartureTime}");
+                Console.WriteLine($"ROUTE:            {F.origin} ---> {F.destination}"); 
+                Console.WriteLine($"DEPARTURE DATE:   {F.departureDate} AT {F.departureTime}");
                 Console.WriteLine($"AIRCRAFT ID:      {F.aircraftId}");
-                Console.WriteLine($"PILOT ID:         {F.PilotId}");
-                Console.WriteLine($"AVAILABLE SEATS:  {F.AvailableSeats}");
-                Console.WriteLine($"TICKET PRICE:     {F.TicketPrice} OMR");
-                Console.WriteLine($"FLIGHT DURATION:     {F.flightDuration}");
-                Console.WriteLine($"STATUS:           {F.Status}");
+                Console.WriteLine($"PILOT ID:         {F.pilotId}");
+                Console.WriteLine($"AVAILABLE SEATS:  {F.availableSeats}"); 
+                Console.WriteLine($"TICKET PRICE:     {F.ticketPrice} OMR"); 
+                Console.WriteLine($"FLIGHT DURATION:  {F.flightDuration}");
+                Console.WriteLine($"STATUS:           {F.status}");
             }
             Console.WriteLine("--------------------------------------------------");
         }
@@ -401,42 +402,183 @@ namespace Flight_Management_System
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         // 9  - Cancel a Flight
-        public static void CancelFlight() { }
+        public static void CancelFlight() 
+        {
+            Console.WriteLine("\n=== Cancel Flight ===");
+            //------------------
+            //1-Cancel Flight:
+            //------------------
+            Console.WriteLine("Enter Flight Id:");
+            int flightId = int.Parse(Console.ReadLine());
 
+            // search for the first Flight that has same id:
+            Flight flight = context.Flights.FirstOrDefault(f => f.flightId == flightId);
 
+            if (flight == null)
+            {
+                Console.WriteLine("Error: Flight ID not found.");
+                return;
+            }
 
+            if (flight.status == "Cancelled")
+            {
+                Console.WriteLine("Error: This Flight is already cancelled.");
+                return;
+            }
 
+            //change current state to cancelled
+            flight.status = "Cancelled";
 
+            ////////////////////////////////////////////////////////////////////////////
 
+            //------------------
+            //2-Cancel Booking:
+            //------------------
+            List<Booking> bookingsLists = context.Bookings.Where(b => b.flightId == flightId).ToList();
 
+            if (bookingsLists.Count == 0)
+            {
+                Console.WriteLine("Error: Flight ID not found.");
+                return;
+            }
 
+            foreach (Booking b in bookingsLists)
+            {
+                b.status = "Cancelled";
 
+                //-----------------------
+                //3-Inform Passenger:
+                //-----------------------
+                Passenger passenger = context.Passengers.FirstOrDefault(P => P.passengerId == b.passengerId);
 
+                Console.WriteLine($"[NOTIFICATION]: Passenger '{passenger.passengerName}' has been notified about the cancellation.");
+            }
 
+            ////////////////////////////////////////////////////////////////////////////
 
+            //-------------------------------
+            //4-Make Seat Available Again:
+            //-------------------------------
+            Aircraft aircraft = context.Aircrafts.FirstOrDefault(a => a.aircraftId == flight.aircraftId);
+            if (aircraft != null)
+            {
+                flight.availableSeats = aircraft.totalSeats;
+            }
+            ///////////////////////////////////////////////////////////////////////////
+            
+            //-------------------------------
+            //5-Make Pilot Available Again:
+            //-------------------------------
+            Pilot pilot = context.Pilots.FirstOrDefault(p => p.pilotId == flight.pilotId);
+            if(pilot != null) 
+            {
+             pilot.isAvailable = true;
+            }
 
+            ///////////////////////////////////////////////////////////////////////////
 
+            //----------------------------------------------------------------
+            //6-system reports system reports how many bookings were affected:
+            //-----------------------------------------------------------------
+            Console.WriteLine($"\n[REPORT]: Flight {flightId} successfully cancelled.");
+            Console.WriteLine($"[REPORT]: Total Bookings Affected: {bookingsLists.Count}");
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
+        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         //10 - Passenger Booking History
-        public static void PassengerBookingHistory() { }
+        public static void PassengerBookingHistory() 
+        {
+            Console.WriteLine("\n=== Passenger Booking History ===");
+            
+            // Enter Passenger Id To check:
+            Console.WriteLine("Enter Passenger Id:");
+            int passengerId = int.Parse(Console.ReadLine());
+
+            Passenger passenger = context.Passengers.FirstOrDefault(P => P.passengerId == passengerId);
+
+            if (passenger == null)
+            {
+                Console.WriteLine("NO PASSENGERS FOUND ...");
+                return;
+            }
+
+            //Bring All Booking That Has Same Passenger ID:
+           List<Booking> bookingHistory= context.Bookings.Where(b => b.passengerId == passenger.passengerId).ToList();
+           if(bookingHistory.Count == 0) 
+           {
+                Console.WriteLine($"Passenger '{passenger.passengerName}' has no booking history.");
+                return;
+           }
+
+            Console.WriteLine($"\nBooking History for Passenger: {passenger.passengerName}");
+
+            //Read Details for That Bookings:
+            foreach (Booking b in context.Bookings)
+            {
+                Console.WriteLine($"Booking ID: {b.bookingId} | Flight ID: {b.flightId} | Date: {b.bookingDate} | Price: {b.totalPrice} OMR | Status: {b.status}");
+            }
+
+            //Find Total Price For Passenger --Only Confirmed Booking. 
+           decimal findTotalPrice=context.Bookings.Where(b => b.passengerId==passenger.passengerId && b.status== "Confirmed")
+                                         .Sum(b => b.totalPrice);
+
+            Console.WriteLine($"Total Amount Spent on Confirmed Flights: {findTotalPrice} OMR\n");
+        }
+
+
+        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         // 11 - Flight Revenue & Load Factor Report
-        public static void FlightRevenueReport() { }
+        public static void FlightRevenueReport() 
+        {
+            Console.WriteLine("\n=== Financial & Operational Performance Report ===");
+
+            if (context.Flights.Count == 0)
+            {
+                Console.WriteLine("No flights available to generate report.");
+                return;
+            }
+
+            var sortedFlights = context.Flights.OrderByDescending(f => context.Bookings.Where(b => b.flightId == f.flightId && b.status == "Confirmed").Sum(b => b.totalPrice));
+           
+            foreach (Flight f in sortedFlights)
+            {
+                //**Calculate Revenue for each flight that confirmed only:
+                decimal flightRevenue = context.Bookings
+                                   .Where(b => b.flightId == f.flightId && b.status == "Confirmed")
+                                   .Sum(b => b.totalPrice);
+
+                //**Calculate Load Factor:
+
+                 //1-count the total number of booked seat:
+                int bookedSeats = context.Bookings.Count(b => b.flightId == f.flightId && b.status == "Confirmed");
+
+                //2-default value for load Factor Percentage
+                double loadFactorPercentage = 0;
+
+                //3-bring total Seats price from Aircraft:
+
+                Aircraft aircraft = context.Aircrafts.FirstOrDefault(a => a.aircraftId == f.aircraftId);
+
+                if (aircraft != null && aircraft.totalSeats > 0)
+                {
+                   
+                    loadFactorPercentage = ((double)bookedSeats / aircraft.totalSeats) * 100;
+                }
+
+                //-Print the operational and financial details directly
+                Console.WriteLine($"Flight: {f.flightCode} | Route: {f.origin} -> {f.destination} | Profit: {flightRevenue} OMR | Load Factor: {loadFactorPercentage:F1}%");
 
 
+            }
+            //-Calculate and print the grand total revenue for the entire airport at the end
+            decimal grandTotal = context.Bookings
+                .Where(b => b.status == "Confirmed")
+                .Sum(b => b.totalPrice);
+
+            Console.WriteLine($"\n🌍 GRAND TOTAL REVENUE FOR ALL FLIGHTS: {grandTotal} OMR\n");
+        }
 
         static void Main(string[] args)
          {

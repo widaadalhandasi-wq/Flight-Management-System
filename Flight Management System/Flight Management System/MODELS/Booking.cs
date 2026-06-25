@@ -15,7 +15,7 @@ namespace Flight_Management_System.MODELS
         public string seatNumber { get; set; }       // [Calculated / User Input]
         public string bookingDate { get; set; }      // User Input
         public decimal totalPrice { get; set; }      // [Calculated] ---ticket price
-        public string status { get; set; }            // [Default Value]  => Confirmed | Cancelled
+        public string status { get; set; }            // [Default Value]  =>  | Cancelled
 
     }
 }
