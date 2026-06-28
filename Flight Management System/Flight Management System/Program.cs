@@ -21,13 +21,13 @@ namespace Flight_Management_System
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
         //1  - Register a Passenger
-        public static void RegisterPassenger() 
+      public static void RegisterPassenger()
         {
-            Console.WriteLine("\n=== Register Passenger  ===");
+            Console.WriteLine("\n=== Register Passenger ===");
 
-            //inputs
+            // Inputs
             Console.WriteLine("ENTER YOUR NAME:");
-            string name=Console.ReadLine();
+            string name = Console.ReadLine();
             Console.WriteLine("ENTER YOUR EMAIL:");
             string email = Console.ReadLine();
             Console.WriteLine("ENTER YOUR PHONE NUMBER:");
@@ -37,31 +37,34 @@ namespace Flight_Management_System
             Console.WriteLine("ENTER YOUR NATIONALITY:");
             string nationality = Console.ReadLine();
 
-            //GENERATE UNIQUE ID:
-            int passengerId = (context.Aircrafts.Count) + 1;
+            // 1. CHECK THE PASSPORT NUMBER => MUST BE UNIQUE
+            bool passportExists = context.Passengers.Any(pass => pass.passportNumber == passNumber);
 
-            //CHECK THE PASSENGER NUMBER => MUST BE UNIQUE
-            bool passportCheck = context.Passengers.Any(pass => pass.passportNumber == passNumber);
-            if (passportCheck == false)
+            if (passportExists)
             {
-                Console.WriteLine("NO PASSENGERS FOUND ...");
+                Console.WriteLine("ERROR: Passenger with this passport number already exists!");
                 return;
             }
 
+            // 2. GENERATE UNIQUE ID:
+            int passengerId = (context.Passengers.Count) + 1;
+
+            // 3. Add to context
             context.Passengers.Add(new Passenger
             {
-                passengerId=passengerId,
-                passengerName= name,
-                passengerEmail=email,
-                passengerPhone=phone,
-                passportNumber=passNumber,
-                nationality=nationality
+                passengerId = passengerId,
+                passengerName = name,
+                passengerEmail = email,
+                passengerPhone = phone,
+                passportNumber = passNumber,
+                nationality = nationality
             });
 
-            //output
-            Console.WriteLine($"THE PASSENGER ADDED SUCCESSFULY .ASSIGNED ID:{passengerId}");
+            // Output
+            Console.WriteLine($"THE PASSENGER ADDED SUCCESSFULLY. ASSIGNED ID: {passengerId}");
+        }
 
-         }
+         
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
        
         //2  - Add an Aircraft
@@ -272,7 +275,7 @@ namespace Flight_Management_System
                 return;
             }
             //////////////////////////////////////////////////////////////////
-            Console.WriteLine("Enter Flight Code:");
+            Console.WriteLine("Enter Destination :");
             string destination = Console.ReadLine();
 
             Flight choosenFLight = context.Flights.FirstOrDefault(f => f.destination.ToLower() == destination);
@@ -577,7 +580,7 @@ namespace Flight_Management_System
                 .Where(b => b.status == "Confirmed")
                 .Sum(b => b.totalPrice);
 
-            Console.WriteLine($"\n🌍 GRAND TOTAL REVENUE FOR ALL FLIGHTS: {grandTotal} OMR\n");
+            Console.WriteLine($"\n GRAND TOTAL REVENUE FOR ALL FLIGHTS: {grandTotal} OMR\n");
         }
 
         static void Main(string[] args)
