@@ -5,6 +5,14 @@
     {
       "AbsoluteMoniker": "D:0:0:{002B7ECD-5310-9AA2-C394-EF23DFC2D8D6}|Flight Management System\\Flight Management System.csproj|c:\\users\\widaa\\onedrive\\desktop\\backend-soultion\\flight-management-system\\flight management system\\flight management system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{002B7ECD-5310-9AA2-C394-EF23DFC2D8D6}|Flight Management System\\Flight Management System.csproj|solutionrelative:flight management system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{002B7ECD-5310-9AA2-C394-EF23DFC2D8D6}|Flight Management System\\Flight Management System.csproj|c:\\users\\widaa\\onedrive\\desktop\\backend-soultion\\flight-management-system\\flight management system\\flight management system\\models\\pilot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{002B7ECD-5310-9AA2-C394-EF23DFC2D8D6}|Flight Management System\\Flight Management System.csproj|solutionrelative:flight management system\\models\\pilot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{002B7ECD-5310-9AA2-C394-EF23DFC2D8D6}|Flight Management System\\Flight Management System.csproj|c:\\users\\widaa\\onedrive\\desktop\\backend-soultion\\flight-management-system\\flight management system\\flight management system\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{002B7ECD-5310-9AA2-C394-EF23DFC2D8D6}|Flight Management System\\Flight Management System.csproj|solutionrelative:flight management system\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,8 +22,34 @@
       "DocumentGroups": [
         {
           "DockedWidth": 1016,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Pilot.cs",
+              "DocumentMoniker": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight-Management-System\\Flight Management System\\Flight Management System\\MODELS\\Pilot.cs",
+              "RelativeDocumentMoniker": "Flight Management System\\MODELS\\Pilot.cs",
+              "ToolTip": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight-Management-System\\Flight Management System\\Flight Management System\\MODELS\\Pilot.cs",
+              "RelativeToolTip": "Flight Management System\\MODELS\\Pilot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-28T06:59:31.849Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Booking.cs",
+              "DocumentMoniker": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight-Management-System\\Flight Management System\\Flight Management System\\MODELS\\Booking.cs",
+              "RelativeDocumentMoniker": "Flight Management System\\MODELS\\Booking.cs",
+              "ToolTip": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight-Management-System\\Flight Management System\\Flight Management System\\MODELS\\Booking.cs",
+              "RelativeToolTip": "Flight Management System\\MODELS\\Booking.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-28T06:56:54.214Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -24,7 +58,7 @@
               "RelativeDocumentMoniker": "Flight Management System\\Program.cs",
               "ToolTip": "C:\\Users\\widaa\\OneDrive\\Desktop\\Backend-Soultion\\Flight-Management-System\\Flight Management System\\Flight Management System\\Program.cs",
               "RelativeToolTip": "Flight Management System\\Program.cs",
-              "ViewState": "AgIAAC4CAAAAAAAAAAAAAEECAABTAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQCAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-23T06:23:12.824Z",
               "EditorCaption": ""

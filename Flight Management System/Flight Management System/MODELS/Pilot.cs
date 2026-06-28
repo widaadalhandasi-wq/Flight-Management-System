@@ -12,7 +12,7 @@ namespace Flight_Management_System.MODELS
         public string pilotName { get; set; }   //user input
         public string pilotPhone { get; set; }   //user input
         public string licenseNumber { get; set; }  //user input 
-        public int flightHours { get; set; } //default value=0, system updated
+        public int flightHours { get; set; } //user input =>updated after each departur flight
         public bool isAvailable { get; set; }  //default value=true, system updated
     }
 }

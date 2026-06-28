@@ -106,7 +106,8 @@ namespace Flight_Management_System
             string phone = Console.ReadLine();
             Console.WriteLine("ENTER YOUR LICENSE NUMBER:");
             string licenseNumber = Console.ReadLine();
-           
+            Console.WriteLine("ENTER Flight HOURS:");
+            int hours = Convert.ToInt32(Console.ReadLine());
             //GENERATE UNIQUE ID:
             int pilotId = (context.Pilots.Count) + 1;
 
@@ -116,7 +117,7 @@ namespace Flight_Management_System
                 pilotName = name,
                 pilotPhone = phone,
                 licenseNumber = licenseNumber,
-                flightHours=0,
+                flightHours=hours,
                 isAvailable=true
             });
 
@@ -157,9 +158,9 @@ namespace Flight_Management_System
         {
             Console.WriteLine("\n=== Schedule Flight ===");
 
-            // Read aircraft ID from user
+        // Read aircraft ID from user
 
-            Console.Write("Enter Aircraft ID: ");
+        Console.Write("Enter Aircraft ID: ");
             int aircraftId = int.Parse(Console.ReadLine());
 
             // LINQ: Find the selected aircraft
@@ -300,11 +301,6 @@ namespace Flight_Management_System
 
             //////////////////////////////////////////////////////////////////////
 
-            //Enter date
-            Console.WriteLine("Enter Booking Date:");
-            string date = Console.ReadLine();
-
-            ////////////////////////////
             //generate ID:
             int bookingId = (context.Bookings.Count) + 1;
 
@@ -316,9 +312,9 @@ namespace Flight_Management_System
                 bookingId = bookingId,
                 passengerId = passengerId,
                 flightId = choosenFLight.flightId,
-                seatNumber =$"A-{bookingId}",  // النتيجة ستكون: A-1, A-2, A-3...
-                bookingDate = date,
-                totalPrice = choosenFLight.ticketPrice, 
+                seatNumber = $"A-{bookingId}",  // النتيجة ستكون: A-1, A-2, A-3...
+                bookingDate = DateTime.Now.ToString("yyyy-MM-dd"),
+                totalPrice = choosenFLight.ticketPrice,
                 status = "Confirmed"
             });
             Console.WriteLine($"Booking Successful! Assigned Booking ID: {bookingId}");
@@ -397,6 +393,7 @@ namespace Flight_Management_System
             if (pilot != null)
             {
                 pilot.flightHours += flight.flightDuration;
+                pilot.isAvailable = true;
             }
 
             Console.WriteLine($"Flight {flightId} has departed successfully. Pilot hours updated.");
